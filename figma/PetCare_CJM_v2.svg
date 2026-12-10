@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="24" font-weight="bold" fill="#15324A">PetCare · Customer Journey Map v2 — Propietario de mascota (cliente)</text>
+  <text x="40" y="66" font-size="13" fill="#5B6B7C">Actualizado al comportamiento del MVP funcional. Se marcan con ◆ las interacciones nuevas frente al CJM v1 (materializadas en el MVP).</text>
+
+  <!-- Encabezado etapas -->
+  <g font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">
+    <rect x="150" y="86" width="212" height="34" fill="#0B6B61" rx="6"/><text x="256" y="108">1. Necesidad</text>
+    <rect x="372" y="86" width="212" height="34" fill="#0B6B61" rx="6"/><text x="478" y="108">2. Búsqueda</text>
+    <rect x="594" y="86" width="212" height="34" fill="#0B6B61" rx="6"/><text x="700" y="108">3. Reserva</text>
+    <rect x="816" y="86" width="212" height="34" fill="#0B6B61" rx="6"/><text x="922" y="108">4. Coordinación</text>
+    <rect x="1038" y="86" width="212" height="34" fill="#0B6B61" rx="6"/><text x="1144" y="108">5. Servicio y post</text>
+  </g>
+
+  <!-- Fila: Qué hace -->
+  <g font-size="11.5" fill="#15324A">
+    <text x="40" y="150" font-weight="bold" font-size="12.5">Qué hace</text>
+    <rect x="150" y="132" width="212" height="80" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="160" y="152">Crea su cuenta con rol ◆</text>
+    <text x="160" y="170">Registra a su mascota con</text>
+    <text x="160" y="188">sus datos y su contacto ◆</text>
+    <rect x="372" y="132" width="212" height="80" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="382" y="152">Explora catálogo real y</text>
+    <text x="382" y="170">fecha desde hoy ◆</text>
+    <text x="382" y="188">Ve zona y teléfono del</text>
+    <text x="382" y="206">proveedor ◆</text>
+    <rect x="594" y="132" width="212" height="80" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="604" y="152">Selecciona la mascota</text>
+    <text x="604" y="170">desde su tabla ◆</text>
+    <text x="604" y="188">Elige horario (los</text>
+    <text x="604" y="206">ocupados no se eligen) ◆</text>
+    <rect x="816" y="132" width="212" height="80" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="826" y="152">Sigue el estado en el</text>
+    <text x="826" y="170">timeline (Solicitada →</text>
+    <text x="826" y="188">Confirmada)</text>
+    <text x="826" y="206">Puede cancelar en 2 pasos ◆</text>
+    <rect x="1038" y="132" width="212" height="80" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="1048" y="152">Recibe el servicio y lo</text>
+    <text x="1048" y="170">consulta en el historial</text>
+    <text x="1048" y="188">filtrado por mascota ◆</text>
+    <text x="1048" y="206">Reserva de nuevo</text>
+  </g>
+
+  <!-- Fila: Puntos de contacto -->
+  <g font-size="11.5" fill="#15324A">
+    <text x="40" y="252" font-weight="bold" font-size="12.5">Pantallas</text>
+    <rect x="150" y="228" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="160" y="248">registro.html · index.html</text>
+    <text x="160" y="266">mascotas.html (alta +</text>
+    <text x="160" y="284">tabla propia) ◆</text>
+    <rect x="372" y="228" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="382" y="248">buscar.html ·</text>
+    <text x="382" y="266">resultados.html ·</text>
+    <text x="382" y="284">servicio.html ◆</text>
+    <rect x="594" y="228" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="604" y="248">reservar.html ·</text>
+    <text x="604" y="266">revisar.html (resumen</text>
+    <text x="604" y="284">real de mi reserva) ◆</text>
+    <rect x="816" y="228" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="826" y="248">estado.html (timeline)</text>
+    <text x="826" y="266">agenda del proveedor</text>
+    <text x="826" y="284">(en revisión/confirmada)</text>
+    <rect x="1038" y="228" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="1048" y="248">historial.html</text>
+    <text x="1048" y="266">(usuario + mascota) ◆</text>
+    <text x="1048" y="284">dashboard con saludo ◆</text>
+  </g>
+
+  <!-- Fila: Qué piensa -->
+  <g font-size="11.5" fill="#15324A" font-style="italic">
+    <text x="40" y="352" font-weight="bold" font-size="12.5" font-style="normal">Qué piensa</text>
+    <rect x="150" y="328" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="160" y="348">"Mis mascotas son mías,</text>
+    <text x="160" y="366">no datos sueltos"</text>
+    <text x="160" y="384">"El sistema me conoce" ◆</text>
+    <rect x="372" y="328" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="382" y="348">"Puedo contactar al</text>
+    <text x="382" y="366">proveedor antes de pagar" ◆</text>
+    <rect x="594" y="328" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="604" y="348">"No puedo elegir un</text>
+    <text x="604" y="366">horario ya ocupado: sin</text>
+    <text x="604" y="384">sorpresas después" ◆</text>
+    <rect x="816" y="328" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="826" y="348">"Sé en qué estado va mi</text>
+    <text x="826" y="366">reserva y la puedo</text>
+    <text x="826" y="384">cancelar sin miedo" ◆</text>
+    <rect x="1038" y="328" width="212" height="72" fill="#FFFFFF" stroke="#D7E0E8" rx="6"/>
+    <text x="1048" y="348">"El historial de cada</text>
+    <text x="1048" y="366">mascota queda claro"</text>
+  </g>
+
+  <!-- Fila: Emoción (curva) -->
+  <text x="40" y="452" font-weight="bold" font-size="12.5" fill="#15324A">Emoción</text>
+  <g font-size="11.5" text-anchor="middle">
+    <text x="256" y="452" fill="#B7791F">🙂 expectativa</text>
+    <text x="478" y="452" fill="#5B6B7C">😐 exploración</text>
+    <text x="700" y="452" fill="#0B6B61">😄 confianza</text>
+    <text x="922" y="452" fill="#0B6B61">😄 tranquilidad</text>
+    <text x="1144" y="452" fill="#0B6B61">🤩 lealtad</text>
+  </g>
+  <polyline points="256,486 478,496 700,470 922,464 1144,452" fill="none" stroke="#0B6B61" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#0B6B61"><circle cx="256" cy="486" r="4"/><circle cx="478" cy="496" r="4"/><circle cx="700" cy="470" r="4"/><circle cx="922" cy="464" r="4"/><circle cx="1144" cy="452" r="4"/></g>
+
+  <!-- Fila: Oportunidades aplicadas en el MVP -->
+  <g font-size="11.5" fill="#15324A">
+    <text x="40" y="548" font-weight="bold" font-size="12.5">Mejoras aplicadas</text>
+    <rect x="150" y="524" width="212" height="120" fill="#F0FDF6" stroke="#0B6B61" rx="6"/>
+    <text x="160" y="544">Cuentas con rol y sesión;</text>
+    <text x="160" y="562">saludo con mi nombre;</text>
+    <text x="160" y="580">alta real de mascotas</text>
+    <text x="160" y="598">ligadas a mi cuenta;</text>
+    <text x="160" y="616">cerrar sesión (EH-03)</text>
+    <rect x="372" y="524" width="212" height="120" fill="#F0FDF6" stroke="#0B6B61" rx="6"/>
+    <text x="382" y="544">Catálogo y fechas reales;</text>
+    <text x="382" y="562">datos de contacto del</text>
+    <text x="382" y="580">proveedor para contratar;</text>
+    <text x="382" y="598">slots ocupados marcados</text>
+    <text x="382" y="616">desde el servicio (EH-01)</text>
+    <rect x="594" y="524" width="212" height="120" fill="#F0FDF6" stroke="#0B6B61" rx="6"/>
+    <text x="604" y="544">Reserva por usuario y</text>
+    <text x="604" y="562">mascota (modelo relacional);</text>
+    <text x="604" y="580">guarda BR-06; borrador que</text>
+    <text x="604" y="598">preselecciona; nota sincroni-</text>
+    <text x="604" y="616">zada con la mascota</text>
+    <rect x="816" y="524" width="212" height="120" fill="#F0FDF6" stroke="#0B6B61" rx="6"/>
+    <text x="826" y="544">Estados visibles con</text>
+    <text x="826" y="562">timeline; cancelación en</text>
+    <text x="826" y="580">dos pasos (prevención de</text>
+    <text x="826" y="598">errores); solo mis reservas</text>
+    <text x="826" y="616">en estado e historial</text>
+    <rect x="1038" y="524" width="212" height="120" fill="#F0FDF6" stroke="#0B6B61" rx="6"/>
+    <text x="1048" y="544">Historial por usuario y</text>
+    <text x="1048" y="562">por mascota; panel con</text>
+    <text x="1048" y="580">próxima reserva real;</text>
+    <text x="1048" y="598">evaluación heurística y</text>
+    <text x="1048" y="616">iteraciones v0.3–v0.10</text>
+  </g>
+  <text x="40" y="680" font-size="11.5" fill="#5B6B7C">◆ = cambio frente al CJM v1, materializado en el MVP. Los códigos EH-n remiten a docs/usabilidad/EVALUACION_HEURISTICA.md. Fila "Mejoras aplicadas" = cierre del ciclo Design Thinking (hallazgo → decisión → mejora verificada).</text>
+</svg>
