@@ -1,57 +1,62 @@
-# Guion del video explicativo · PetCare Actividad 3
+# Guion del video explicativo · PetCare Actividad 3 (v2, plataforma real)
 
-Duración objetivo: **6–8 minutos**. Grabación recomendada: pantalla + narración propia (OBS o la grabadora de pantalla del navegador). Estructura alineada con lo que la rúbrica exige evidenciar en el video: funcionamiento, decisiones de diseño, valor agregado, herramientas de Design Thinking, impacto de esas herramientas en el MVP, y resultados de pruebas con mejoras.
+Duración objetivo: **6–8 minutos**. Grabación recomendada: pantalla + narración propia (OBS o la grabadora de pantalla del navegador). Este guion presenta el **sistema real desplegado en producción** (https://petcare.nanohexalia.com), que evolucionó del prototipo de GitHub Pages durante el curso. Estructura alineada con la rúbrica: funcionamiento, decisiones de diseño, valor agregado, herramientas de Design Thinking, impacto de esas herramientas en el MVP, y resultados de pruebas con mejoras.
+
+Preparación antes de grabar: dos navegadores o perfiles (uno como cliente con la cuenta demo, otro como negocio), la cuenta del negocio con reservas Solicitadas pendientes para la demo, y los docs del repo abiertos en pestañas.
 
 ## Bloque 1 — Apertura y problema (0:00 – 1:00)
 
-- Presentar el proyecto: PetCare, plataforma de servicios para mascotas con dos roles: **propietarios de mascotas (clientes)** y **proveedores de servicios (negocios)**.
+- Presentar el proyecto: PetCare, plataforma de servicios para mascotas con dos roles: **propietarios de mascotas (clientes)** y **negocios proveedores de servicios** (veterinarias, estéticas).
 - Recordar el problema definido en la fase de análisis (A1) y las personas/usuarios objetivo que salieron de la empatía.
-- Título en pantalla: "MVP funcional · reserva de servicios con estados".
+- Título en pantalla: "MVP funcional en producción · reserva de servicios con estados".
+- Señalar la evolución honesta: "nacimos como prototipo local y hoy operamos como sistema real con cuentas, base de datos y dominio propio".
 
-## Bloque 2 — Funcionamiento del sitio (1:00 – 3:00) · grabar pantalla
+## Bloque 2 — Funcionamiento del sistema real (1:00 – 3:30) · grabar pantalla
 
-Demo guiada (tener la cuenta de prueba ya creada para no esperar validaciones):
+Demo guiada en https://petcare.nanohexalia.com (tener sesiones ya abiertas para no esperar validaciones):
 
-1. **Portada y login**: entrar con la cuenta propia; señalar que el saludo muestra el nombre del usuario en sesión.
-2. **Mis mascotas**: registrar una mascota en vivo (nombre, especie, pariente humano, correo, móvil, información relevante); mostrar la tabla y cómo queda ligada al usuario.
-3. **Reserva completa**: "Agendar servicio" desde la tabla (mascota preseleccionada) → elegir fecha y hora (señalar que los horarios ocupados aparecen deshabilitados) → revisar resumen → enviar → estado "Solicitada" con timeline.
-4. **Rol proveedor**: cerrar sesión, entrar como proveedor → bandeja de solicitudes → aceptar → mostrar la agenda (confirmada/en revisión/disponible) y cómo el propietario ve el cambio de estado.
-5. **Consultas**: historial filtrado por usuario y por mascota.
-6. **Persistencia**: recargar la página y mostrar que los datos siguen (declarar honestamente: "los datos persisten en este navegador; el MVP es local, sin backend").
+1. **Catálogo público y buscador**: mostrar el catálogo con los negocios, sus servicios, precios y reseñas agregadas; probar el buscador con una palabra (señalar el contador de resultados y el vacío honesto "No encontramos...").
+2. **Registro y login**: crear una cuenta en vivo (radios de tipo de cuenta, dirección obligatoria, check de WhatsApp que oculta el campo alterno); señalar el ojo para ver la contraseña y el mensaje legal con el aviso de privacidad (Ley 1581).
+3. **Reserva completa**: entrar como cliente → reservar un servicio → elegir fecha y horario (señalar que los turnos ocupados no se ofrecen) → confirmar → estado "Solicitada" en Mis reservas.
+4. **Rol negocio**: cambiar al otro navegador → dashboard del negocio → cola de reservas → **confirmar** la solicitud (señalar que el turno queda tomado y el cliente ve el cambio de estado) → **rechazar** otra (señalar que el turno se libera para otra reserva).
+5. **Atención y CRM**: completar una atención; mostrar el CRM de clientes y el alta asistida: el negocio registra al cliente del mostrador con su mascota.
+6. **Cuenta y seguridad**: en Mi cuenta, cambiar la contraseña (pide la actual); mencionar la recuperación por correo con respuesta anti-enumeración.
+7. **Persistencia real**: recargar y cambiar de dispositivo si es posible: "los datos viven en una base de datos PostgreSQL real, con sesiones firmadas; no es localStorage".
 
-## Bloque 3 — Decisiones de diseño (3:00 – 4:15)
+## Bloque 3 — Decisiones de diseño (3:30 – 4:45)
 
-- **Guía de estilos de A2 conservada**: mismos tokens, UIKit, navegación (coherencia prototipo→producto).
-- Decisiones concretas de UX, cada una con su porqué:
-  - Cancelación en dos pasos (acción destructiva).
-  - Horarios ocupados deshabilitados y regla BR-06 (nunca dos confirmadas en el mismo horario).
-  - Modelo relacional: mascota→dueño, reserva→usuario+mascota (evita confusiones de datos sin dueño).
-  - Sin anotaciones de diseño en la interfaz; códigos RF/HU solo en documentación.
-  - Mensajes honestos de alcance (portada y pie de página).
-- Mostrar brevemente el UIKit y los artefactos (User Flow v2 y CJM v2) en pantalla.
+- **Identidad visual conservada del prototipo**: mismos tokens y UIKit de la guía de estilos de A2 (coherencia prototipo→producto real).
+- Decisiones concretas, cada una con su porqué:
+  - Regla BR-06 heredada y reforzada: **nunca dos reservas confirmadas en el mismo horario** (reclamación atómica del turno con bloqueo de fila e índice único en la base de datos).
+  - Aislamiento por negocio (multi-tenant): cada negocio solo ve y toca sus reservas, clientes y agenda.
+  - Cancelación en dos pasos (acción destructiva) y mensajes honestos de error (409 de turno tomado en otra ventana).
+  - Privacidad por diseño: consentimiento previo al tratamiento de datos (Ley 1581), teléfono y dirección validados, contraseñas con hash Argon2.
+- Mostrar brevemente en pantalla el UIKit y los artefactos (User Flow v2 y CJM v2).
 
-## Bloque 4 — Design Thinking y metodología ágil (4:15 – 5:30)
+## Bloque 4 — Design Thinking y metodología ágil (4:45 – 6:00)
 
-- Cómo las herramientas de Design Thinking impactaron el MVP: empatía/personas → requisitos e historias de usuario → prototipo A2 → MVP con trazabilidad requisito-pantalla (mostrar docs/TRACEABILITY.md).
-- Metodología ágil: iteraciones v0.3 a v0.10 con la estructura **hallazgo → decisión → commit** (mostrar docs/RETROSPECTIVA_AGIL.md y el historial de commits en GitHub: cada hallazgo del QA o de pruebas terminó en un commit verificable).
-- Control de versiones: repo público en GitHub con GitHub Pages (mostrar la URL y el historial).
+- Cómo las herramientas de Design Thinking impactaron el producto: empatía/personas → requisitos e historias de usuario → prototipo A2 → MVP con trazabilidad requisito-pantalla (mostrar docs/TRACEABILITY.md).
+- Metodología ágil: iteraciones v0.3 a v0.10 del prototipo con la estructura **hallazgo → decisión → commit** (mostrar docs/RETROSPECTIVA_AGIL.md y el historial de commits en GitHub), y la evolución posterior: del prototipo al sistema real en cortes verticales (cada corte = requisito → diseño → construcción → revisión → despliegue).
+- Control de versiones: repos en GitHub con historial verificable de cada iteración.
 
-## Bloque 5 — Pruebas y mejoras (5:30 – 6:45)
+## Bloque 5 — Pruebas y mejoras (6:00 – 7:15)
 
-- **Evaluación heurística** (Nielsen, 10 principios): explicar el método, la escala de severidad y que se documentó rotulada como evaluación de experto (mostrar docs/usabilidad/EVALUACION_HEURISTICA.md). Citar 2 hallazgos corregidos: sin cierre de sesión (sev. 3 → botón "Cerrar sesión") y radios de rol confusos en el login (sev. 3 → retirados).
-- **Pruebas con usuarios del perfil objetivo**: presentar cómo se ejecutaron las sesiones moderadas con el protocolo del kit (consentimiento, guion, hoja de registro, SUS) y las dificultades encontradas; las mejoras implementadas a partir de ellas (citar las reales según RESULTADOS.csv).
-- Mencionar la mejora nacida de la prueba con el propio owner: rediseño de "Mis mascotas" con tabla y selección de mascota para agendar (iteración v0.10).
+- **Batería automatizada**: más de 240 pruebas end-to-end y de dominio que cubren los flujos de reserva, estados, autorización y regresiones (mostrar el repo con la suite en verde).
+- **Auditoría integral previa a la entrega**: método de revisión por campos (autorización, lógica transaccional, lógica de negocio) con sondas dinámicas contra base de datos de prueba; citar un hallazgo corregido: el rechazo de una reserva no liberaba el turno (quedaba ocupado para siempre) y se curó liberando el turno en la misma transacción.
+- **Evaluación heurística** (Nielsen, 10 principios): método, escala de severidad, documentada rotulada como evaluación de experto (docs/usabilidad/EVALUACION_HEURISTICA.md); citar 2 hallazgos corregidos.
+- **Pruebas con usuarios del perfil objetivo**: sesiones moderadas con el protocolo del kit (consentimiento, guion, hoja de registro, SUS) y las mejoras implementadas a partir de ellas (citar las reales según RESULTADOS.csv).
 
-## Bloque 6 — Valor y cierre (6:45 – 7:30)
+## Bloque 6 — Valor y cierre (7:15 – 8:00)
 
-- Valor agregado: flujo completo de reserva con estados en un solo lugar, datos por usuario y mascota, proveedores contactables, y honestidad de alcance.
-- Cierre: qué viene después (backlog V2: alta de proveedores, edición de mascotas, errores en línea) mostrando docs/BACKLOG.md.
-- Despedida con la URL del sitio y del repositorio en pantalla.
+- Valor agregado: flujo completo de reserva con estados en un solo lugar, sistema real en producción con dominio propio (no una maqueta), datos por usuario y mascota, agenda confiable para el negocio y honestidad de alcance.
+- Cierre: qué viene después (backlog: verificación de correo, planes y reportes del negocio, marketplace) mostrando docs/BACKLOG.md.
+- Despedida con la URL del sistema (https://petcare.nanohexalia.com) y del repositorio en pantalla.
 
 ## Checklist de coherencia antes de grabar
 
-- [ ] Sitio publicado con la última versión (Run workflow ejecutado y verificado con recarga fuerte).
-- [ ] Cuenta de prueba con una mascota ya registrada (para agilizar la demo) y otra creada en vivo.
+- [ ] Sistema en producción con la última versión desplegada (verificar https://petcare.nanohexalia.com antes de grabar).
+- [ ] Sesión de cliente con una mascota ya registrada y otra creada en vivo; sesión de negocio con al menos 2 reservas Solicitadas para confirmar y rechazar.
 - [ ] RESULTADOS.csv y análisis de las sesiones con usuarios ya diligenciados (Bloque 5 se narra con datos reales).
 - [ ] User Flow v2 y CJM v2 visibles (figma/ del repo, también insertados en el informe).
 - [ ] Historial de commits de GitHub a mano para mostrarlo en 10 segundos.
+- [ ] Si alguna mejora del sistema no alcanza a entrar en la grabación, narrarla con el repo en pantalla; no grabar funciones que no estén desplegadas.
